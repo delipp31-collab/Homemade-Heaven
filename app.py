@@ -1,4 +1,5 @@
 import streamlit as st
+from streamlit.components.v1 import html
 from images import IMAGES
 
 st.set_page_config(page_title="Homemade Heaven | Chocolates", page_icon="🍫", layout="wide")
@@ -17,7 +18,6 @@ st.markdown("""
 PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homemade Heaven chocolates</title>
-<meta name="claude:search" content="Shop page for Homemade Heaven handmade chocolates. Pick dark, milk or white chocolate packs, build an order and send it on WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--cocoa:#2b1409;--milk:#8a4f2a;--white:#fbecc9;--ribbon:#b5122e;--gold:#eab54a;--pista:#cfe3a8}
@@ -71,7 +71,7 @@ header .btn+.btn{background:transparent;border:2px solid var(--gold);margin-top:
 <button class="tab" role="tab" data-k="White" aria-selected="false"><img src="__white__" alt="">White<br><small>Sweet &amp; silky</small></button></div>
 <div class="bar" id="bar"><h3 id="barName">Dark chocolates</h3><div class="squares" id="squares"></div></div>
 <div class="tri"><div><h3>Tri-Choco Nuts, ₹249</h3><p>Cashew, almond and pista in dark, milk and white. 250 g.</p></div><button class="add" data-id="Tri-Choco Nuts 250 g" data-p="249">Add</button></div>
-<div style="margin-top:32px"><button class="poster " aria-label="Enlarge Full price list poster"><img src="__prices__" alt="Full price list poster"></button><p style="text-align:center">Tap the price card to see it full size.</p></div></section>
+<div style="margin-top:32px"><button class="poster" aria-label="Enlarge Full price list poster"><img src="__prices__" alt="Full price list poster"></button><p style="text-align:center">Tap the price card to see it full size.</p></div></section>
 
 <style>
 .offers{background:var(--ribbon);color:#fff}
@@ -170,4 +170,4 @@ squares();draw();
 for name, data in IMAGES.items():
     PAGE = PAGE.replace(f"__{name}__", data)
 
-st.iframe(PAGE, height=800)
+html(PAGE, height=800, scrolling=True)
